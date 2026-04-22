@@ -47,6 +47,11 @@ app.use('/api/', limiter);
 
 // --------------- Routes ---------------
 
+// ✅ Added for Railway healthcheck
+app.get("/", (req, res) => {
+  res.send("OptiAsset backend running 🚀");
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/assets', assetRoutes);
 app.use('/api/employees', employeeRoutes);
